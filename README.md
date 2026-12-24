@@ -4,4 +4,4 @@
 
 数据来源：天天基金 / 基金定期报告（2022・2024・2025年报、2022Q3・2026Q3季报）/ 中证指数 / 富途行情。生成日期 2026-12-24。
 
-🔗 页面：https://donaldzhang927.github.io/fund-002708-review/
+🔗 页面：https://mandyma815.github.io/fund-002708-review/
