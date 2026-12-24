@@ -138,6 +138,9 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--grid);color:v
     </div>
     <div id="holdTbl"></div>
   </div>
+  <h3 data-i18n="sc_h" style="font-size:15px;margin:18px 0 4px">前十大权重轨迹（最近十个季度）</h3>
+  <p class="lede" data-i18n="sc_lede">x轴=季度，y轴=该股当季占净值比；每个点=一只股票当季的前十大权重，连线=权重的升降路径；同一股票同一颜色（与下方换手矩阵一致，8色循环）。悬停任意点高亮该股全部轨迹，悬停矩阵行同样联动。</p>
+  <div class="card"><div id="scatterCard"></div></div>
   <h3 data-i18n="to_h" style="font-size:15px;margin:18px 0 4px">前十大换手矩阵（最近十个季度）</h3>
   <p class="lede" data-i18n="to_lede">每行一只股票，按首次进入前十大的顺序排列（老面孔在上、新进者在下）；同一股票同一颜色（8色循环，不同股票可能同色，以行标签为准）；空格 = 该季未进前十大。悬停查看行业归属。</p>
   <div class="card scroll"><div id="turnoverCard"></div></div>
@@ -176,7 +179,7 @@ const I18N = {
   h_nav:"净值曲线与六个阶段",nav_lede:"复权净值（A类）。2021-07 峰值 3.937 → 2024-09 低点 1.443（最大回撤 -63.3%），背景色带对应六个持仓阶段；悬停查看逐周净值。",
   h_year:"年度收益：基金 vs 医药β vs 官方基准",year_lede:"医药β=中证医药卫生指数；官方基准=沪深300×80%+中债×20%（定期报告口径）。超额的\"大起大落\"来自子行业集中度：2021年+18pp、2026年+20pp 对 2022年-6.6pp、2025年-7pp。",
   h_ind:"中信三级行业配置演变（前十大口径，占净值%）",ind_lede:"23个季度前十大重仓逐股映射中信三级行业（人工映射；前十大覆盖净值48%–74%，为下限口径）。CXO从2022年49%的极端集中 → 2023Q4投降式减仓 → 2024防御三角 → 2025清仓换创新药 → 2026满仓回归。点击柱子查看该季度持仓。",
-  to_h:"前十大换手矩阵（最近十个季度）",to_lede:"每行一只股票，按首次进入前十大的顺序排列（老面孔在上、新进者在下）；同一股票同一颜色（8色循环，不同股票可能同色，以行标签为准）；空格 = 该季未进前十大。悬停查看行业归属。",
+  sc_h:"前十大权重轨迹（最近十个季度）",sc_lede:"x轴=季度，y轴=该股当季占净值比；每个点=一只股票当季的前十大权重，连线=权重的升降路径；同一股票同一颜色（与下方换手矩阵一致，8色循环）。悬停任意点高亮该股全部轨迹，悬停矩阵行同样联动。",to_h:"前十大换手矩阵（最近十个季度）",to_lede:"每行一只股票，按首次进入前十大的顺序排列（老面孔在上、新进者在下）；同一股票同一颜色（8色循环，不同股票可能同色，以行标签为准）；空格 = 该季未进前十大。悬停查看行业归属。",
   h_exp:"季度持仓浏览器",exp_lede:"选择任意季度查看前十大重仓、三级行业归属与集中度。",
   h_flow:"年报\"重大变动\"资金流向（中信三级口径）",flow_lede:"按年报披露的累计买入/卖出金额（前20大）汇总到三级行业。2022年逆势净买入CXO约+13亿；2024年防御切换是\"买中药/医院+卖CXO/体外诊断\"；2025年教科书式轮动：卖化学制剂5.1亿、买创新药6.2亿。",
   h_attr:"下跌归因：β之外发生了什么",attr_lede:"从2021年末起算，基金累计-43.8% vs 医药指数-45.4%——长期跌幅其实与β持平；大额超额损伤集中在2022、2023、2025三个年份，来自五件事：",
@@ -194,7 +197,7 @@ const I18N = {
   h_nav:"NAV curve and the six phases",nav_lede:"Adjusted NAV (Class A). Peak 3.937 (Jul 2021) → trough 1.443 (Sep 2024), a max drawdown of -63.3%. Background bands mark the six portfolio phases; hover for weekly NAV.",
   h_year:"Yearly returns: fund vs pharma beta vs official benchmark",year_lede:"Pharma beta = CSI Health Care Index; official benchmark = CSI 300×80% + ChinaBond Composite×20% (per fund reports). The all-or-nothing excess comes from sub-industry concentration: +18pp in 2021 and +20pp in 2026 against -6.6pp in 2022 and -7pp in 2025.",
   h_ind:"CITIC tertiary industry allocation (top-10 holdings, % of NAV)",ind_lede:"Top-10 holdings of all 23 quarters mapped stock-by-stock to CITIC tertiary industries (manual mapping; top-10 covers 48%–74% of NAV, so figures are a lower bound). CXO went from an extreme 49% in 2022 → capitulation cuts in 2023Q4 → defensive triangle in 2024 → full swap into innovator drugs in 2025 → full-weight CXO redux in 2026. Click a column to open that quarter's holdings.",
-  to_h:"Top-10 turnover matrix (last ten quarters)",to_lede:"One row per stock, ordered by first appearance in the top-10 (veterans on top, newcomers at the bottom); the same stock keeps the same color (8-color cycle — different stocks may share a color; row labels are authoritative). An empty cell = not in that quarter's top-10. Hover for the industry.",
+  sc_h:"Top-10 weight trajectories (last ten quarters)",sc_lede:"X = quarter, Y = weight of NAV that quarter; each dot = one stock top-10 weight, the connecting line = its rise/fall path. The same stock keeps the same color (matching the matrix below; 8-color cycle). Hover any dot to spotlight that stock full trajectory; hovering a matrix row does the same.",to_h:"Top-10 turnover matrix (last ten quarters)",to_lede:"One row per stock, ordered by first appearance in the top-10 (veterans on top, newcomers at the bottom); the same stock keeps the same color (8-color cycle — different stocks may share a color; row labels are authoritative). An empty cell = not in that quarter's top-10. Hover for the industry.",
   h_exp:"Quarterly holdings explorer",exp_lede:"Pick any quarter to view its top-10 holdings, tertiary industry tags and concentration.",
   h_flow:"Annual-report \"major trades\" flows (CITIC tertiary)",flow_lede:"Buys/sells from the top-20 disclosed cumulative-trade tables, aggregated to tertiary industries. 2022: bought ~RMB 1.3bn of CXO into the collapse. 2024: defensive rotation (buy TCM/hospitals, sell CXO/IVD). 2025: textbook rotation — sold RMB 510mn of chemical drugs, bought RMB 620mn of innovator biotech.",
   h_attr:"Attribution: what hurt beyond beta",attr_lede:"From end-2021 the fund returned -43.8% vs the pharma index's -45.4% — cumulatively it merely matched beta. The big excess damage sits in 2022, 2023 and 2025, from five things:",
@@ -434,13 +437,12 @@ function renderInd(){
    lg.appendChild(li); });
  el.appendChild(lg);
 }
-/* ---------- 04b top-10 turnover matrix (last 10 quarters) ---------- */
+/* ---------- 04b top-10 turnover: weight-trajectory scatter + matrix ---------- */
 function textColorFor(hex){
  const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
  return (0.2126*r+0.7152*g+0.0722*b) > 0.45 ? "#0b0b0b" : "#ffffff";
 }
-function renderTurnover(){
- const el=document.getElementById("turnoverCard"); el.textContent="";
+function getTurnoverData(){
  const qs=D.quarters.slice(-10);
  const colIdx={}; qs.forEach((q,i)=>colIdx[q]=i);
  const seen={}, rows=[];
@@ -451,26 +453,93 @@ function renderTurnover(){
  });});
  rows.sort((a,b)=> a.first-b.first || b.maxW-a.maxW);
  const colorOf={}; rows.forEach((r,i)=>{ colorOf[r.name]=IND_SERIES[i%8][1]; });
+ return {qs:qs,rows:rows,colorOf:colorOf};
+}
+function hlStock(name){
+ document.querySelectorAll("#scatterCard [data-stock]").forEach(el=>{
+   el.style.opacity = (!name || el.getAttribute("data-stock")===name) ? "" : "0.08";
+ });
+}
+function renderScatter(){
+ const el=document.getElementById("scatterCard"); el.textContent="";
+ const TD=getTurnoverData(); const qs=TD.qs;
+ const W=Math.min(el.clientWidth||900,1060), H=330, padL=46,padR=10,padT=14,padB=26, ymax=11;
+ const svgNS="http://www.w3.org/2000/svg"; const svg=document.createElementNS(svgNS,"svg");
+ svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("height",H);
+ const xq = function(qi){ return padL+(W-padL-padR)*(qi+0.5)/qs.length; };
+ const yw = function(w){ return padT+(H-padT-padB)*(1-w/ymax); };
+ for(var v=0;v<=10;v+=2){ var yy=yw(v);
+   var g=document.createElementNS(svgNS,"line"); g.setAttribute("x1",padL);g.setAttribute("x2",W-padR);
+   g.setAttribute("y1",yy);g.setAttribute("y2",yy); g.setAttribute("stroke","var(--grid)");
+   svg.appendChild(g);
+   var tx=document.createElementNS(svgNS,"text"); tx.setAttribute("x",padL-6);tx.setAttribute("y",yy+4);
+   tx.setAttribute("text-anchor","end");tx.setAttribute("font-size","10.5");tx.setAttribute("fill","var(--ink-3)");
+   tx.textContent=v+"%"; svg.appendChild(tx); }
+ qs.forEach(function(q,qi){ var xx=xq(qi);
+   var g=document.createElementNS(svgNS,"line"); g.setAttribute("x1",xx);g.setAttribute("x2",xx);
+   g.setAttribute("y1",padT);g.setAttribute("y2",H-padB); g.setAttribute("stroke","var(--grid)");
+   svg.appendChild(g);
+   var tx=document.createElementNS(svgNS,"text"); tx.setAttribute("x",xx);tx.setAttribute("y",H-8);
+   tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","10.5");tx.setAttribute("fill","var(--ink-3)");
+   tx.textContent=q.slice(2).replace("20","'"); svg.appendChild(tx); });
+ TD.rows.forEach(function(r){
+   var hex=cssVar(TD.colorOf[r.name]);
+   var nm=(LANG==="en"&&D.nameEN[r.name])?D.nameEN[r.name]:r.name;
+   var run=[];
+   var flush=function(){
+     if(run.length>1){
+       var d=run.map(function(p,i){ return (i?"L":"M")+xq(p[0]).toFixed(1)+" "+yw(p[1]).toFixed(1); }).join("");
+       var pl=document.createElementNS(svgNS,"path"); pl.setAttribute("d",d);
+       pl.setAttribute("fill","none"); pl.setAttribute("stroke",hex);
+       pl.setAttribute("stroke-width","1.5"); pl.setAttribute("opacity","0.38");
+       pl.setAttribute("data-stock",r.name);
+       svg.appendChild(pl);
+     }
+     run=[];
+   };
+   qs.forEach(function(q,qi){
+     var w=r.w[q];
+     if(w===undefined){ flush(); return; }
+     run.push([qi,w]);
+     var c=document.createElementNS(svgNS,"circle");
+     c.setAttribute("cx",xq(qi)); c.setAttribute("cy",yw(w)); c.setAttribute("r","4.5");
+     c.setAttribute("fill",hex); c.setAttribute("stroke","var(--surface-1)"); c.setAttribute("stroke-width","1.5");
+     c.setAttribute("data-stock",r.name); c.style.cursor="pointer";
+     c.addEventListener("pointerenter",function(){ hlStock(r.name);
+       ttShow(q,[[nm,w+"% "+indName(r.ind),hex]]); });
+     c.addEventListener("pointerleave",function(){ hlStock(null); ttHide(); });
+     svg.appendChild(c);
+   });
+   flush();
+ });
+ el.appendChild(svg);
+}
+function renderTurnover(){
+ const el=document.getElementById("turnoverCard"); el.textContent="";
+ const TD=getTurnoverData(); const qs=TD.qs;
  const tb=document.createElement("table"); tb.className="vt tmx";
  const thead=document.createElement("thead"); const hr=document.createElement("tr");
  const th0=document.createElement("th"); th0.textContent=T("name"); hr.appendChild(th0);
  qs.forEach(q=>{ const th=document.createElement("th"); th.textContent=q.slice(2).replace("20","'"); hr.appendChild(th); });
  thead.appendChild(hr); tb.appendChild(thead);
  const tbod=document.createElement("tbody");
- rows.forEach(r=>{
+ TD.rows.forEach(r=>{
    const tr=document.createElement("tr");
    const td0=document.createElement("td"); td0.className="rn";
    td0.textContent=(LANG==="en"&&D.nameEN[r.name]) ? D.nameEN[r.name] : r.name;
    tr.appendChild(td0);
+   tr.addEventListener("pointerenter",()=>hlStock(r.name));
+   tr.addEventListener("pointerleave",()=>hlStock(null));
    qs.forEach(q=>{
      const td=document.createElement("td"); const w=r.w[q];
      if(w===undefined){ td.className="dot"; td.textContent="·"; }
      else{
-       const hex=cssVar(colorOf[r.name]); td.className="cell";
+       const hex=cssVar(TD.colorOf[r.name]); td.className="cell";
        td.style.background=hex; td.style.color=textColorFor(hex);
        td.textContent=w;
-       td.addEventListener("pointerenter",()=>ttShow(q,[ [td0.textContent,w+"% · "+indName(r.ind),hex] ]));
-       td.addEventListener("pointerleave",ttHide);
+       td.addEventListener("pointerenter",()=>{ hlStock(r.name);
+         ttShow(q,[ [td0.textContent, w+"% "+indName(r.ind), hex] ]); });
+       td.addEventListener("pointerleave",()=>{ hlStock(null); ttHide(); });
      }
      tr.appendChild(td);
    });
@@ -479,7 +548,7 @@ function renderTurnover(){
  tb.appendChild(tbod); el.appendChild(tb);
 }
 
-/* ---------- 04 quarter explorer ---------- */
+/* ---------- 04 quarter explorer ---------- *//* ---------- 04 quarter explorer ---------- */
 let curQ = D.quarters[D.quarters.length-1];
 function populateQSel(){ const s=document.getElementById("qsel"); s.textContent="";
  D.quarters.forEach(q=>{ const o=document.createElement("option"); o.value=q; o.textContent=q; s.appendChild(o); });
@@ -595,7 +664,7 @@ function applyLang(){
  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = T(el.getAttribute("data-i18n")); });
  document.getElementById("langBtn").textContent = LANG==="en" ? "ZH" : "EN";
  document.getElementById("prevQ").textContent="← "; document.getElementById("nextQ").textContent=" →";
- renderTiles(); renderNav(); renderYear(); renderInd(); renderExplorer(); renderFlows(); renderTurnover();
+ renderTiles(); renderNav(); renderYear(); renderInd(); renderExplorer(); renderFlows(); renderTurnover(); renderScatter();
  renderLists("attrCard",ATTR_ZH,ATTR_EN); renderLists("styleCard",STYLE_ZH,STYLE_EN);
 }
 document.getElementById("langBtn").addEventListener("click",()=>{ LANG = LANG==="en"?"zh":"en"; applyLang();
@@ -607,9 +676,9 @@ document.getElementById("themeBtn").addEventListener("click",()=>{
  const nxt = cur==="dark"?"light":"dark";
  document.documentElement.setAttribute("data-theme",nxt);
  document.getElementById("themeBtn").textContent = nxt==="dark" ? (LANG==="en"?"Light":"浅色") : (LANG==="en"?"Dark":"深色");
- renderNav(); renderInd(); renderTiles(); renderTurnover();
+ renderNav(); renderInd(); renderTiles(); renderTurnover(); renderScatter();
 });
-window.addEventListener("resize", ()=>{ renderNav(); renderInd(); });
+window.addEventListener("resize", ()=>{ renderNav(); renderInd(); renderScatter(); });
 populateQSel(); applyLang();
 </script>
 </body>
