@@ -116,7 +116,7 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--grid);color:v
 
 <section id="s-year">
   <h2><span class="n">02</span><span data-i18n="h_year">年度收益：基金 vs 医药β vs 官方基准</span></h2>
-  <p class="lede" data-i18n="year_lede">医药β=中证医药卫生指数；官方基准=沪深300×80%+中证综合债×20%（定期报告口径）。超额的"大起大落"来自子行业集中度：2021年+18pp、2026年+20pp 对 2022年-6.6pp、2025年-7pp。</p>
+  <p class="lede" data-i18n="year_lede">医药β=中证医药卫生指数（000933）；官方基准=沪深300×80%+中证综合债×20%（定期报告口径）。超额的"大起大落"来自子行业集中度：2021年+25.6pp、2026年+12.5pp 对 2022年-3.8pp、2025年-4.4pp。</p>
   <div class="card" id="yearCard"></div>
 </section>
 
@@ -154,7 +154,7 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--grid);color:v
 
 <section id="s-attr">
   <h2><span class="n">06</span><span data-i18n="h_attr">下跌归因：β之外发生了什么</span></h2>
-  <p class="lede" data-i18n="attr_lede">从2021年末起算，基金累计-43.8% vs 医药指数-45.4%——长期跌幅其实与β持平；真正的大额超额损伤集中在2022、2023、2025三个年份，来自以下五件事：</p>
+  <p class="lede" data-i18n="attr_lede">从2021年末起算，基金累计-43.8% vs 中证医药-41.7%——长期跌幅与β基本持平（输2.1pp）；真正的大额超额损伤集中在2022、2023、2025三个年份，来自以下五件事：</p>
   <div class="card" id="attrCard"></div>
 </section>
 
@@ -177,12 +177,12 @@ const I18N = {
  zh:{title:"大摩健康产业混合A（002708）· 持仓与风格复盘",themeBtn:"深色",
   subtitle:"王大鹏 · 2016年6月30日管理至今 · 数据截至 2026Q3定期报告 / 净值2026-12-23",
   h_nav:"净值曲线与六个阶段",nav_lede:"复权净值（A类）。2021-07 峰值 3.937 → 2024-09 低点 1.443（最大回撤 -63.3%），背景色带对应六个持仓阶段；悬停查看逐周净值。",
-  h_year:"年度收益：基金 vs 医药β vs 官方基准",year_lede:"医药β=中证医药卫生指数；官方基准=沪深300×80%+中债×20%（定期报告口径）。超额的\"大起大落\"来自子行业集中度：2021年+18pp、2026年+20pp 对 2022年-6.6pp、2025年-7pp。",
+  h_year:"年度收益：基金 vs 医药β vs 官方基准",year_lede:"医药β=中证医药卫生指数（000933）；官方基准=沪深300×80%+中债×20%（定期报告口径）。超额的\"大起大落\"来自子行业集中度：2021年+25.6pp、2026年+12.5pp 对 2022年-3.8pp、2025年-4.4pp。",
   h_ind:"中信三级行业配置演变（前十大口径，占净值%）",ind_lede:"23个季度前十大重仓逐股映射中信三级行业（人工映射；前十大覆盖净值48%–74%，为下限口径）。CXO从2022年49%的极端集中 → 2023Q4投降式减仓 → 2024防御三角 → 2025清仓换创新药 → 2026满仓回归。点击柱子查看该季度持仓。",
   sc_h:"前十大权重轨迹（最近十个季度）",sc_lede:"x轴=季度，y轴=该股当季占净值比；每个点=一只股票当季的前十大权重，连线=权重的升降路径；同一股票同一颜色（与下方换手矩阵一致，8色循环）。悬停任意点高亮该股全部轨迹，悬停矩阵行同样联动。",to_h:"前十大换手矩阵（最近十个季度）",to_lede:"每行一只股票，按首次进入前十大的顺序排列（老面孔在上、新进者在下）；同一股票同一颜色（8色循环，不同股票可能同色，以行标签为准）；空格 = 该季未进前十大。悬停查看行业归属。",
   h_exp:"季度持仓浏览器",exp_lede:"选择任意季度查看前十大重仓、三级行业归属与集中度。",
   h_flow:"年报\"重大变动\"资金流向（中信三级口径）",flow_lede:"按年报披露的累计买入/卖出金额（前20大）汇总到三级行业。2022年逆势净买入CXO约+13亿；2024年防御切换是\"买中药/医院+卖CXO/体外诊断\"；2025年教科书式轮动：卖化学制剂5.1亿、买创新药6.2亿。",
-  h_attr:"下跌归因：β之外发生了什么",attr_lede:"从2021年末起算，基金累计-43.8% vs 医药指数-45.4%——长期跌幅其实与β持平；大额超额损伤集中在2022、2023、2025三个年份，来自五件事：",
+  h_attr:"下跌归因：β之外发生了什么",attr_lede:"从2021年末起算，基金累计-43.8% vs 中证医药-41.7%——长期跌幅与β基本持平（输2.1pp）；大额超额损伤集中在2022、2023、2025三个年份，来自五件事：",
   h_style:"基金经理风格画像：王大鹏",style_lede:"产业研究员出身的\"中观景气\"选手；以下七条画像均有定期报告原文佐证。",
   f1:"数据来源：天天基金（净值/持仓/规模/持有人）、基金定期报告（2022/2024/2025年报、2022Q3/2026Q3季报）、中证指数、富途行情。中信三级行业为人工逐股映射，边缘标的（福瑞→医疗设备、山东药玻→医疗耗材）按主营业务就近归类。",
   f2:"本页为历史复盘研究材料，不构成投资建议。生成日期 2026-12-24。",
@@ -195,12 +195,12 @@ const I18N = {
  en:{title:"MS Health Industry Fund A (002708) · Holdings & Style Review",themeBtn:"Dark",
   subtitle:"Managed by Wang Dapeng since 2016-06-30 · Data through the 2026Q3 report / NAV as of 2026-12-23",
   h_nav:"NAV curve and the six phases",nav_lede:"Adjusted NAV (Class A). Peak 3.937 (Jul 2021) → trough 1.443 (Sep 2024), a max drawdown of -63.3%. Background bands mark the six portfolio phases; hover for weekly NAV.",
-  h_year:"Yearly returns: fund vs pharma beta vs official benchmark",year_lede:"Pharma beta = CSI Health Care Index; official benchmark = CSI 300×80% + ChinaBond Composite×20% (per fund reports). The all-or-nothing excess comes from sub-industry concentration: +18pp in 2021 and +20pp in 2026 against -6.6pp in 2022 and -7pp in 2025.",
+  h_year:"Yearly returns: fund vs pharma beta vs official benchmark",year_lede:"Pharma beta = CSI Health Care Index (000933); official benchmark = CSI 300×80% + ChinaBond Composite×20% (per fund reports). The all-or-nothing excess comes from sub-industry concentration: +25.6pp in 2021 and +12.5pp in 2026 against -3.8pp in 2022 and -4.4pp in 2025.",
   h_ind:"CITIC tertiary industry allocation (top-10 holdings, % of NAV)",ind_lede:"Top-10 holdings of all 23 quarters mapped stock-by-stock to CITIC tertiary industries (manual mapping; top-10 covers 48%–74% of NAV, so figures are a lower bound). CXO went from an extreme 49% in 2022 → capitulation cuts in 2023Q4 → defensive triangle in 2024 → full swap into innovator drugs in 2025 → full-weight CXO redux in 2026. Click a column to open that quarter's holdings.",
   sc_h:"Top-10 weight trajectories (last ten quarters)",sc_lede:"X = quarter, Y = weight of NAV that quarter; each dot = one stock top-10 weight, the connecting line = its rise/fall path. The same stock keeps the same color (matching the matrix below; 8-color cycle). Hover any dot to spotlight that stock full trajectory; hovering a matrix row does the same.",to_h:"Top-10 turnover matrix (last ten quarters)",to_lede:"One row per stock, ordered by first appearance in the top-10 (veterans on top, newcomers at the bottom); the same stock keeps the same color (8-color cycle — different stocks may share a color; row labels are authoritative). An empty cell = not in that quarter's top-10. Hover for the industry.",
   h_exp:"Quarterly holdings explorer",exp_lede:"Pick any quarter to view its top-10 holdings, tertiary industry tags and concentration.",
   h_flow:"Annual-report \"major trades\" flows (CITIC tertiary)",flow_lede:"Buys/sells from the top-20 disclosed cumulative-trade tables, aggregated to tertiary industries. 2022: bought ~RMB 1.3bn of CXO into the collapse. 2024: defensive rotation (buy TCM/hospitals, sell CXO/IVD). 2025: textbook rotation — sold RMB 510mn of chemical drugs, bought RMB 620mn of innovator biotech.",
-  h_attr:"Attribution: what hurt beyond beta",attr_lede:"From end-2021 the fund returned -43.8% vs the pharma index's -45.4% — cumulatively it merely matched beta. The big excess damage sits in 2022, 2023 and 2025, from five things:",
+  h_attr:"Attribution: what hurt beyond beta",attr_lede:"From end-2021 the fund returned -43.8% vs CSI Health Care's -41.7% — cumulatively it merely matched beta (down 2.1pp). The big excess damage sits in 2022, 2023 and 2025, from five things:",
   h_style:"Manager profile: Wang Dapeng",style_lede:"A mid-level industry-cycle researcher turned PM; all seven traits below are evidenced by report quotes.",
   f1:"Sources: Tiantian Fund (NAV/holdings/AUM/holders), fund periodic reports (2022/2024/2025 annual; 2022Q3/2026Q3 quarterly), CSI indices, Futu quotes. CITIC tertiary classification is a manual stock-by-stock mapping; edge names (Furui→devices, Shandong Yaoke→consumables) assigned by main business.",
   f2:"Historical research material; not investment advice. Built 2026-12-24.",
@@ -622,13 +622,13 @@ const ATTR_ZH=[
  ["集中度放大β","2022年报前十大全是CXO+疫苗（泰格9.94/药明9.49/九洲9.45/康龙8.76/智飞8.53…），单一赛道加杠杆；智飞生物从2021Q1拿到2023年底，完整吃掉HPV逻辑恶化的全程。"],
  ["\"越跌越买\"的操作纪律","2022Q3季报原文：\"本基金在下跌过程中……进一步增加了超跌的高景气行业如CXO、疫苗及器械等相关个股的配置\"。2022年单票买入康龙2.93亿/皓元2.93亿/万泰2.88亿（各占期初净值15–17%），全部是左侧抄底CXO/疫苗。"],
  ["切换慢半拍+浮亏变实亏","年报已实现收益：2022年-2.98亿、2024年-5.43亿（割肉离场）、2025年-1.14亿。每次风格切换都发生在新风格启动之后，旧仓位浮亏在低点兑现、新赛道追高——双向摩擦。"],
- ["2025配置错位","官方基准+14.74%、医药指数+6.97%，基金-0.06%：2024年刚满仓低估值防御（中药/仿制药/流通），2025创新药BD出海大牛市没上车，年中清仓防御追买Biotech后赶上四季度回调，两头挨打。"],
+ ["2025配置错位","官方基准+14.74%、中证医药+4.36%，基金-0.06%：2024年刚满仓低估值防御（中药/仿制药/流通），2025创新药BD出海大牛市没上车，年中清仓防御追买Biotech后赶上四季度回调，两头挨打。"],
  ["资金与持有人节奏","2022年熊市中段净申购15.8亿（机构占比27%）摊在下跌中继；随后机构逐年撤清（20.86%→0.03%），份额10.87亿份缩至7.35亿份，户数45万腰斩到20万——被动缩表。"]];
 const ATTR_EN=[
  ["Concentration amplified beta","The 2022 annual report's top-10 was entirely CXO+vaccines (Tigermed 9.94 / WuXi 9.49 / Jiuzhou 9.45 / Pharmaron 8.76 / Zhifei 8.53…): a single theme with leverage. Zhifei was held from 2021Q1 to end-2023, absorbing the full HPV-logic collapse."],
  ["\"Buying the dip\" discipline","2022Q3 report, verbatim: \"during the decline… the fund further increased its allocation to oversold high-prosperity industries such as CXO, vaccines and devices.\" 2022 single-stock buys: Pharmaron RMB 293mn, Haoyuan 293mn, Wantai 288mn (each 15–17% of opening NAV) — all left-side catching of CXO/vaccine knives."],
  ["Slow pivots crystallized losses","Realized gains per annual reports: -298mn (2022), -543mn (2024, sold at the bottom), -114mn (2025). Each style switch came after the new style had already run; old positions were realized at lows and new ones chased high — friction on both legs."],
- ["2025 misallocation","Benchmark +14.74%, pharma index +6.97%, fund -0.06%: it had just loaded up on low-valuation defensives in 2024, missed the 2025 innovator-BD bull, sold the defensive book mid-year to chase biotech, and caught the Q4 pullback — hit from both sides."],
+ ["2025 misallocation","Benchmark +14.74%, CSI Health Care +4.36%, fund -0.06%: it had just loaded up on low-valuation defensives in 2024, missed the 2025 innovator-BD bull, sold the defensive book mid-year to chase biotech, and caught the Q4 pullback — hit from both sides."],
  ["Fund-flow timing","Net subscriptions of RMB 1.58bn piled in mid-crash 2022 (institutions 27%), then institutions left entirely (20.86%→0.03%); units shrank 1.087bn→735mn, holders halved 450k→200k — forced balance-sheet shrinkage."]];
 const STYLE_ZH=[
  ["产业中观景气选手","自述方法论（2022年报）：\"从中观子行业景气度出发……通过集中持股、长期持有、分享公司的长期业绩增长\"。实际是前半句成立——子行业配置决定一切；换手2022年3.7倍、2025年2.3倍，\"长期持有\"打折。"],
@@ -636,7 +636,7 @@ const STYLE_ZH=[
  ["赛道信仰强、止损慢","2021–2023初死守CXO两年半，下跌中持续加仓；疫苗逻辑恶化后仍重仓到2023年底。看对产业长期方向，错过景气与估值拐点。"],
  ["右侧确认型切换，慢半拍","2024初才转红利防御（红利已牛一年），2025才转创新药（BD行情已启动）。每2–3年一个产业主题。"],
  ["一拖多的同款亏损","同时管理的沪港深精选A任职-42.98%、内需增长A -50.05%、港股通多元成长A -21.43%——同一套方法论在2021–2025成长杀估值环境的系统性结果，非医药β独有。"],
- ["买入的是\"赛道放大器\"","买这只基金=买\"医药子赛道轮动的放大器\"：2021年+18pp、2026年+20pp的超额与2022Q3单季-23%是同一枚硬币。不是风控产品，不是绝对收益产品。"],
+ ["买入的是\"赛道放大器\"","买这只基金=买\"医药子赛道轮动的放大器\"：2021年+25.6pp、2026年+12.5pp的超额与2022Q3单季-23%是同一枚硬币。不是风控产品，不是绝对收益产品。"],
  ["当前姿态（2026Q3原文）","\"看好CXO、创新药……AI技术日新月异，有望显著放大前端研发分子池\"——满仓科研技术服务业46%+制造业37%，2026Q3单季+21.23%。"]];
 const STYLE_EN=[
  ["Mid-level cycle researcher","His own words (2022 report): \"start from sub-industry prosperity… earn excess returns via concentrated holdings, long holding periods.\" The first half holds — sub-industry allocation is everything; but 2022 turnover was 3.7× and 2025 2.3×, so \"long-term holding\" is aspirational."],
@@ -644,7 +644,7 @@ const STYLE_EN=[
  ["Strong theme conviction, slow to cut","Held CXO for 2.5 years into the collapse, adding on the way down; held vaccines through the logic break until end-2023. Right on the industry's long arc, late on the cycle and valuation turn."],
  ["Right-side, late pivots","Only turned defensive in early 2024 (a year into the dividend rally) and only pivoted to innovators in 2025 (after the BD run started). One industrial theme roughly every 2–3 years."],
  ["Same playbook across his funds","His other mandates: HK-Selected A -42.98%, Domestic Demand A -50.05%, HK-Connect A -21.43% since inception — one methodology's systematic outcome in 2021–25's growth de-rating, not pharma-specific."],
- ["You're buying a sector amplifier","Owning this fund = owning an amplified bet on pharma sub-sector rotation: +18pp in 2021 and +20pp in 2026 versus -23% in a single quarter (2022Q3) are two faces of the same coin. Not a risk-managed or absolute-return product."],
+ ["You're buying a sector amplifier","Owning this fund = owning an amplified bet on pharma sub-sector rotation: +25.6pp in 2021 and +12.5pp in 2026 versus -23% in a single quarter (2022Q3) are two faces of the same coin. Not a risk-managed or absolute-return product."],
  ["Current stance (2026Q3, verbatim)","\"We favor CXO and innovator drugs… AI could significantly enlarge the front-end research molecule pool\" — fully invested, sci-research services 46% + manufacturing 37% of NAV; 2026Q3 alone +21.23%."]];
 function renderLists(elId, zh, en){
  const el=document.getElementById(elId); el.textContent="";
